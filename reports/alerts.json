@@ -1,0 +1,58 @@
+[
+  {
+    "rule": "01_brute_force_logins.spl",
+    "title": "Brute-Force Login Attempts",
+    "mitre": "T1110.001",
+    "severity": "HIGH",
+    "host": "WIN-WS01",
+    "evidence": "src_ip=185.220.101.14, failed_attempts=6, users=['admin', 'administrator', 'backup', 'root', 'svc_sql']"
+  },
+  {
+    "rule": "01_brute_force_logins.spl",
+    "title": "Brute-Force Login Attempts",
+    "mitre": "T1110.001",
+    "severity": "HIGH",
+    "host": "WIN-SRV02",
+    "evidence": "src_ip=203.0.113.45, failed_attempts=5, users=['admin', 'administrator', 'devops', 'finance', 'rdpuser']"
+  },
+  {
+    "rule": "02_suspicious_powershell.spl",
+    "title": "Suspicious Encoded/Hidden PowerShell",
+    "mitre": "T1059.001",
+    "severity": "CRITICAL",
+    "host": "WIN-WS01.corp.local",
+    "evidence": "user=CORP\\bob, parent=C:\\Windows\\System32\\cmd.exe, cmd=powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQ..."
+  },
+  {
+    "rule": "03_new_user_creation.spl",
+    "title": "Unauthorized Local User Account Created",
+    "mitre": "T1136.001",
+    "severity": "HIGH",
+    "host": "WIN-DC01",
+    "evidence": "creator=temp_operator, new_user=svc_backdoor"
+  },
+  {
+    "rule": "04_privilege_escalation_groups.spl",
+    "title": "Privileged Group Membership Escalation",
+    "mitre": "T1098",
+    "severity": "CRITICAL",
+    "host": "WIN-DC01",
+    "evidence": "actor=temp_operator, group=Administrators, member=CORP\\svc_backdoor"
+  },
+  {
+    "rule": "05_rare_port_connections.spl",
+    "title": "Outbound Connection to Rare Non-Standard Port",
+    "mitre": "T1571",
+    "severity": "MEDIUM",
+    "host": "WIN-WS01.corp.local",
+    "evidence": "dst=198.51.100.77:4444, image=C:\\Users\\bob\\AppData\\Local\\Temp\\upd.exe"
+  },
+  {
+    "rule": "06_failed_rdp_bursts.spl",
+    "title": "Failed RDP Brute-Force Burst",
+    "mitre": "T1021.001",
+    "severity": "HIGH",
+    "host": "WIN-SRV02",
+    "evidence": "src_ip=203.0.113.45, rdp_failures=5"
+  }
+]

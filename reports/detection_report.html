@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Splunk SOC Detection Lab Report</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 28px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .sub { color: #94a3b8; margin-bottom: 20px; font-size: 14px; }
+  .cards { display: flex; gap: 14px; margin-bottom: 22px; }
+  .card { flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 18px; }
+  .num { font-size: 28px; font-weight: 800; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #334155; font-size: 13px; vertical-align: top; }
+  th { background: #020617; color: #cbd5e1; text-transform: uppercase; font-size: 11px; letter-spacing: 0.6px; }
+  code { color: #38bdf8; font-family: Consolas, monospace; font-size: 12px; }
+  small { color: #94a3b8; }
+  .badge { color: #020617; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+</style></head><body>
+  <h1>Splunk SOC Detection Engineering Lab — Alert Report</h1>
+  <div class="sub">MITRE ATT&amp;CK Mapped Windows Security &amp; Sysmon Telemetry Simulation · 6 Active Rules</div>
+  <div class="cards">
+    <div class="card"><div>Total Alerts Triggered</div><div class="num" style="color:#38bdf8">7</div></div>
+    <div class="card"><div>Critical</div><div class="num" style="color:#ef4444">2</div></div>
+    <div class="card"><div>High</div><div class="num" style="color:#f97316">4</div></div>
+    <div class="card"><div>Medium</div><div class="num" style="color:#eab308">1</div></div>
+  </div>
+  <table><thead><tr><th>Severity</th><th>Detection Rule</th><th>MITRE</th><th>Host</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td><span class='badge' style='background:#f97316'>HIGH</span></td><td><strong>Brute-Force Login Attempts</strong><br><small>01_brute_force_logins.spl</small></td><td><code>T1110.001</code></td><td>WIN-WS01</td><td><code>src_ip=185.220.101.14, failed_attempts=6, users=[&#x27;admin&#x27;, &#x27;administrator&#x27;, &#x27;backup&#x27;, &#x27;root&#x27;, &#x27;svc_sql&#x27;]</code></td></tr><tr><td><span class='badge' style='background:#f97316'>HIGH</span></td><td><strong>Brute-Force Login Attempts</strong><br><small>01_brute_force_logins.spl</small></td><td><code>T1110.001</code></td><td>WIN-SRV02</td><td><code>src_ip=203.0.113.45, failed_attempts=5, users=[&#x27;admin&#x27;, &#x27;administrator&#x27;, &#x27;devops&#x27;, &#x27;finance&#x27;, &#x27;rdpuser&#x27;]</code></td></tr><tr><td><span class='badge' style='background:#ef4444'>CRITICAL</span></td><td><strong>Suspicious Encoded/Hidden PowerShell</strong><br><small>02_suspicious_powershell.spl</small></td><td><code>T1059.001</code></td><td>WIN-WS01.corp.local</td><td><code>user=CORP\bob, parent=C:\Windows\System32\cmd.exe, cmd=powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQ...</code></td></tr><tr><td><span class='badge' style='background:#f97316'>HIGH</span></td><td><strong>Unauthorized Local User Account Created</strong><br><small>03_new_user_creation.spl</small></td><td><code>T1136.001</code></td><td>WIN-DC01</td><td><code>creator=temp_operator, new_user=svc_backdoor</code></td></tr><tr><td><span class='badge' style='background:#ef4444'>CRITICAL</span></td><td><strong>Privileged Group Membership Escalation</strong><br><small>04_privilege_escalation_groups.spl</small></td><td><code>T1098</code></td><td>WIN-DC01</td><td><code>actor=temp_operator, group=Administrators, member=CORP\svc_backdoor</code></td></tr><tr><td><span class='badge' style='background:#eab308'>MEDIUM</span></td><td><strong>Outbound Connection to Rare Non-Standard Port</strong><br><small>05_rare_port_connections.spl</small></td><td><code>T1571</code></td><td>WIN-WS01.corp.local</td><td><code>dst=198.51.100.77:4444, image=C:\Users\bob\AppData\Local\Temp\upd.exe</code></td></tr><tr><td><span class='badge' style='background:#f97316'>HIGH</span></td><td><strong>Failed RDP Brute-Force Burst</strong><br><small>06_failed_rdp_bursts.spl</small></td><td><code>T1021.001</code></td><td>WIN-SRV02</td><td><code>src_ip=203.0.113.45, rdp_failures=5</code></td></tr></tbody></table>
+</body></html>

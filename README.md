@@ -36,7 +36,18 @@ flowchart LR
 
 ---
 
-## Quick Setup (Local Lab)
+## Live Alert Report Preview
+
+![Splunk SOC Detection Lab Alert Report](docs/screenshots/detection_report.png)
+
+## Quick Setup & Run Local Simulator
+```bash
+python scripts/simulate_detections.py
+python -m pytest -v
+```
+Generates `reports/alerts.json` and `reports/detection_report.html` across realistic anonymized Windows Security & Sysmon attack/benign telemetry (`sample_logs/`).
+
+### Run Inside Splunk Enterprise (Local Lab)
 1. Install **Splunk Enterprise** locally (Free/Trial) and create indexes `windows` and `sysmon`.
 2. Ingest sample Windows Security (`WinEventLog:Security`) and Sysmon (`XmlWinEventLog:Microsoft-Windows-Sysmon/Operational`) datasets (e.g., Attack Range / Mordor / local VMware Windows lab).
 3. Copy any query from `spl_queries/` into **Search & Reporting**, adjust the time window (e.g., `Last 24 hours`), and validate output fields.
