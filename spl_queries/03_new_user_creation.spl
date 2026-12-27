@@ -1,0 +1,11 @@
+// Detection: New Local User Account Creation (Windows Security Event 4720)
+// MITRE ATT&CK: T1136.001 (Create Account: Local Account)
+// Severity: High
+// Tuning: Cross-check Subject_Account_Name against approved IAM provisioning tickets/accounts.
+
+index=windows EventCode=4720
+| eval creator=coalesce(Subject_Account_Name, SubjectUserName, "unknown")
+| eval new_user=coalesce(Target_Account_Name, TargetUserName, "unknown")
+| search NOT creator IN ("svc_iam_provision", "SCCM_Account")
+| table _time, host, creator, new_user, Account_Domain, Security_ID
+| sort - _time

@@ -1,0 +1,12 @@
+// Detection: Outbound Connections to Rare Non-Standard Ports (Sysmon Event 3)
+// MITRE ATT&CK: T1571 (Non-Standard Port) / T1041 (Exfiltration Over C2)
+// Severity: Medium
+// Tuning: Exclude known internal apps, browser QUIC/HTTP3 traffic, and internal RFC1918 destinations if noisy.
+
+index=sysmon EventCode=3 Initiated="true"
+| where NOT DestinationPort IN (53, 80, 123, 443, 445, 587, 993, 3389)
+| where NOT cidrmatch("10.0.0.0/8", DestinationIp) AND NOT cidrmatch("192.168.0.0/16", DestinationIp) AND NOT cidrmatch("172.16.0.0/12", DestinationIp)
+| stats count as conn_count, dc(Computer) as host_spread, values(Image) as processes, values(Computer) as hosts by DestinationIp, DestinationPort
+| where host_spread <= 2 AND conn_count >= 1
+| sort conn_count, host_spread
+| table DestinationIp, DestinationPort, conn_count, host_spread, processes, hosts

@@ -1,0 +1,13 @@
+// Detection: Failed RDP Brute-Force Bursts (Windows Security 4625, LogonType=10)
+// MITRE ATT&CK: T1110 (Brute Force) / T1021.001 (Remote Services: Remote Desktop Protocol)
+// Severity: High
+// Tuning: Correlate with EventCode=4624 (LogonType=10) from the same src_ip to flag successful compromise immediately.
+
+index=windows EventCode=4625 Logon_Type=10
+| eval src_ip=coalesce(Source_Network_Address, IpAddress, "unknown")
+| eval target_user=coalesce(Account_Name, TargetUserName, "unknown")
+| bin _time span=10m
+| stats count as rdp_failures, dc(target_user) as unique_accounts, values(target_user) as targeted_accounts, values(Failure_Reason) as reasons by _time, host, src_ip
+| where rdp_failures >= 5
+| sort - rdp_failures
+| table _time, host, src_ip, rdp_failures, unique_accounts, targeted_accounts, reasons

@@ -1,0 +1,13 @@
+// Detection: Brute-Force Login Attempts (Windows Security Event 4625)
+// MITRE ATT&CK: T1110.001 (Brute Force: Password Guessing)
+// Severity: High
+// Tuning: Exclude known service accounts or vulnerability scanners by src_ip allowlist.
+
+index=windows EventCode=4625
+| eval src_ip=coalesce(Source_Network_Address, IpAddress, "unknown")
+| eval target_user=coalesce(Account_Name, TargetUserName, "unknown")
+| bin _time span=5m
+| stats count as failed_attempts, dc(target_user) as distinct_users, values(target_user) as users_targeted, values(Status) as failure_codes by _time, host, src_ip
+| where failed_attempts >= 5
+| sort - failed_attempts
+| table _time, host, src_ip, failed_attempts, distinct_users, users_targeted, failure_codes

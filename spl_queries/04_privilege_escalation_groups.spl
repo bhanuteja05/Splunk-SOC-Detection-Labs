@@ -1,0 +1,13 @@
+// Detection: Privileged Group Membership Escalation (4728 / 4732 / 4756)
+// MITRE ATT&CK: T1098 (Account Manipulation) / T1078 (Valid Accounts)
+// Severity: Critical
+// Tuning: Validate against change-management tickets (CR/INC) and exclude approved PAM workflows.
+
+index=windows (EventCode=4728 OR EventCode=4732 OR EventCode=4756)
+| eval group_name=coalesce(Group_Name, TargetUserName, "unknown")
+| eval actor=coalesce(Subject_Account_Name, SubjectUserName, "unknown")
+| eval member_added=coalesce(Member_Name, MemberName, "unknown")
+| where match(lower(group_name), "(administrators|domain admins|enterprise admins|backup operators|remote desktop users|account operators)")
+| eval event_label=case(EventCode=4728, "Global Group Add", EventCode=4732, "Local Group Add", EventCode=4756, "Universal Group Add")
+| table _time, host, event_label, group_name, actor, member_added
+| sort - _time

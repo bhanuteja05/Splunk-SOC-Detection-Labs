@@ -1,0 +1,11 @@
+// Detection: Suspicious PowerShell Execution (Encoded / Hidden / Download Cradle)
+// MITRE ATT&CK: T1059.001 (Command and Scripting Interpreter: PowerShell)
+// Severity: Critical
+// Tuning: Baseline approved IT automation scripts by ParentImage and SHA256 hash.
+
+index=sysmon EventCode=1 (Image="*\\powershell.exe" OR Image="*\\pwsh.exe")
+| eval cmd_lower=lower(CommandLine)
+| where match(cmd_lower, "(-enc|-encodedcommand|-w hidden|-windowstyle hidden|downloadstring|invoke-expression|iex|frombase64string|bypass)")
+| stats count by _time, Computer, User, ParentImage, Image, CommandLine, Hashes
+| sort - _time
+| table _time, Computer, User, ParentImage, Image, CommandLine, Hashes, count
